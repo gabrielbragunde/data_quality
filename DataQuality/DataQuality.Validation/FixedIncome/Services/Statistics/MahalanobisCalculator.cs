@@ -45,11 +45,30 @@ public class MahalanobisCalculator : IMahalanobisCalculator
         var diff = newPointVector - meanVector;
 
         // Calculate Mahalanobis distance: sqrt((x - μ)ᵀ Σ⁻¹ (x - μ))
+        // Use PseudoInverse for better numerical stability with near-singular matrices
         try
         {
-            var invCovMatrix = covMatrix.Inverse();
+            // Add small regularization to diagonal for numerical stability
+            var epsilon = 1e-8;
+            for (int i = 0; i < covMatrix.RowCount; i++)
+            {
+                covMatrix[i, i] += epsilon;
+            }
+            
+            var invCovMatrix = covMatrix.PseudoInverse();
             var mahalanobisSquared = diff.DotProduct(invCovMatrix * diff);
+            
+            // Ensure the result is valid and non-negative
+            if (double.IsNaN(mahalanobisSquared) || double.IsInfinity(mahalanobisSquared))
+            {
+                throw new InvalidOperationException("Mahalanobis distance calculation resulted in NaN or Infinity. The covariance matrix may be singular or the data may have insufficient variance.");
+            }
+            
             return Math.Sqrt(Math.Max(0, mahalanobisSquared)); // Ensure non-negative due to numerical errors
+        }
+        catch (InvalidOperationException)
+        {
+            throw; // Re-throw our custom exception
         }
         catch (Exception ex)
         {
