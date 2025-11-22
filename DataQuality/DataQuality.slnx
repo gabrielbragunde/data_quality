@@ -2,5 +2,7 @@
   <Project Path="DataQuality.Application/DataQuality.Application.csproj" />
   <Project Path="DataQuality.Core/DataQuality.Core.csproj" />
   <Project Path="DataQuality.Infraestructure/DataQuality.Infraestructure.csproj" />
+  <Project Path="DataQuality.Tests/DataQuality.Tests.csproj" />
+  <Project Path="DataQuality.Validation/DataQuality.Validation.csproj" />
   <Project Path="DataQualityWorker/DataQualityWorker.csproj" />
 </Solution>
