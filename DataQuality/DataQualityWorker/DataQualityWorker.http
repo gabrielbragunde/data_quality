@@ -1,0 +1,6 @@
+@DataQualityWorker_HostAddress = http://localhost:5047
+
+GET {{DataQualityWorker_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
